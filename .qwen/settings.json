@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(docs.kuper.ru)",
+      "WebFetch(github.com)",
+      "WebFetch(pypi.org)",
+      "Bash(mkdir *)",
+      "Bash(npm init *)",
+      "Bash(npx *)",
+      "Bash(npm install *)",
+      "Bash(npm start)",
+      "Bash(npm run *)",
+      "Bash(gh *)",
+      "Bash(git init)"
+    ]
+  },
+  "$version": 3
+}
