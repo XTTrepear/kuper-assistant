@@ -48,7 +48,7 @@ const ProductComparison: React.FC<ProductComparisonProps> = ({ stores, store, on
                       </div>
                       <div className={`price-value ${isLowest ? 'best' : ''}`}>
                         {price !== null ? `${price} ₽` : '—'}
-                        {isLowest && <span className="best-badge">✓</span>}
+                        {isLowest && <span className="best-badge">⭐</span>}
                       </div>
                     </div>
                   );

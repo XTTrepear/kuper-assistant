@@ -49,7 +49,7 @@ const DemoComparison: React.FC<DemoComparisonProps> = ({ selectedIds, demoProduc
               </div>
               <div className={`total-price ${isBest ? 'best' : ''}`}>
                 {total.toFixed(2)} ₽
-                {isBest && <span className="best-label">✓ Лучшая цена</span>}
+                {isBest && <span className="best-label">⭐ Лучшая цена</span>}
               </div>
             </div>
           );
@@ -89,7 +89,7 @@ const DemoComparison: React.FC<DemoComparisonProps> = ({ selectedIds, demoProduc
                       </div>
                       <div className={`detail-price-value ${isMin ? 'best' : ''}`}>
                         {price} ₽
-                        {isMin && <span className="min-badge">✓</span>}
+                        {isMin && <span className="min-badge">⭐</span>}
                       </div>
                     </div>
                   );
