@@ -1,4 +1,20 @@
-/* Общие стили */
+/* ===== ЦВЕТОВАЯ ПАЛИТРА ===== */
+:root {
+  --primary: #7CB342;
+  --primary-light: #AED581;
+  --primary-dark: #558B2F;
+  --primary-bg: #F1F8E9;
+  --background: #FFFFFF;
+  --surface: #F5F5F5;
+  --accent: #FF9800;
+  --text-primary: #212121;
+  --text-secondary: #757575;
+  --border: #E0E0E0;
+  --success: #4CAF50;
+  --danger: #F44336;
+}
+
+/* ===== ОБЩИЕ СТИЛИ ===== */
 * {
   margin: 0;
   padding: 0;
@@ -6,351 +22,847 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background: var(--surface);
+  color: var(--text-primary);
   min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .App {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
 }
 
-/* Хедер */
+.app-main {
+  flex: 1;
+  padding-bottom: env(safe-area-inset-bottom, 20px);
+}
+
+/* ===== ХЕДЕР ===== */
 .app-header {
-  background: white;
-  padding: 1.5rem 0;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-}
-
-.app-title {
-  font-size: 2rem;
-  font-weight: 700;
-  color: #333;
-}
-
-.app-subtitle {
-  color: #666;
-  font-size: 1rem;
-}
-
-.best-recommendation {
-  text-align: right;
-  padding: 0.75rem 1.5rem;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 12px;
+  background: var(--primary);
   color: white;
-}
-
-.best-recommendation small {
-  display: block;
-  opacity: 0.9;
-  margin-bottom: 0.25rem;
-}
-
-.best-recommendation strong {
-  font-size: 1.25rem;
-  display: block;
-}
-
-/* Секции */
-.section-title {
-  font-size: 1.75rem;
-  font-weight: 600;
-  color: white;
-  margin-bottom: 0.5rem;
-}
-
-/* Карточки магазинов */
-.store-card {
-  border: none;
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
-  overflow: hidden;
-}
-
-.store-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
-}
-
-.store-logo {
-  font-size: 2.5rem;
-}
-
-.stat-item {
-  padding: 0.5rem 0;
-}
-
-.stat-badge {
-  padding: 0.5rem;
-  background: #f8f9fa;
-  border-radius: 8px;
-}
-
-.stat-badge strong {
-  font-size: 1.1rem;
-  display: block;
-  margin-top: 0.25rem;
-}
-
-/* Попапы */
-.popup-overlay {
-  position: fixed;
+  padding: 12px 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.7);
+  z-index: 100;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+.header-left,
+.header-right {
+  flex: 0 0 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
-  padding: 1rem;
-  animation: fadeIn 0.2s ease;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.header-spacer {
+  width: 44px;
 }
 
-.popup-content {
-  background: white;
-  border-radius: 20px;
-  max-width: 900px;
-  width: 100%;
-  max-height: 90vh;
-  overflow-y: auto;
-  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
-  animation: slideUp 0.3s ease;
-}
-
-.popup-cart {
-  max-width: 600px;
-}
-
-@keyframes slideUp {
-  from {
-    transform: translateY(50px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-.popup-header {
-  padding: 1.5rem 2rem;
-  border-bottom: 2px solid #f0f0f0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: sticky;
-  top: 0;
-  background: white;
-  z-index: 10;
-  border-radius: 20px 20px 0 0;
-}
-
-.popup-header h3 {
-  font-size: 1.5rem;
+.header-title {
+  flex: 1;
+  text-align: center;
+  font-size: 18px;
   font-weight: 600;
+  margin: 0;
 }
 
-.popup-body {
-  padding: 2rem;
-}
-
-.popup-footer {
-  padding: 1.5rem 2rem;
-  border-top: 2px solid #f0f0f0;
-  display: flex;
-  justify-content: flex-end;
-  gap: 1rem;
-  position: sticky;
-  bottom: 0;
-  background: white;
-  border-radius: 0 0 20px 20px;
-}
-
-/* Карточки анализа */
-.analysis-card {
-  padding: 1.5rem;
-  margin-bottom: 1.5rem;
-  background: #fafafa;
-  border-radius: 12px;
-  position: relative;
-  transition: all 0.3s ease;
-}
-
-.analysis-card:hover {
-  background: #f0f0f0;
-}
-
-.analysis-card.best-choice {
-  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
-  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.2);
-}
-
-.best-badge {
-  position: absolute;
-  top: -10px;
-  right: 20px;
-  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+.btn-back,
+.btn-profile {
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
   color: white;
-  padding: 0.5rem 1rem;
-  border-radius: 20px;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.btn-back:active,
+.btn-profile:active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== ГЛАВНЫЙ ЭКРАН ===== */
+.home-screen {
+  padding: 16px;
+}
+
+/* Быстрые действия */
+.quick-actions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background: var(--primary-bg);
+  color: var(--primary-dark);
+  font-size: 14px;
   font-weight: 600;
-  font-size: 0.875rem;
-  box-shadow: 0 2px 10px rgba(76, 175, 80, 0.3);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+  box-shadow: 0 2px 8px rgba(124, 179, 66, 0.15);
+}
+
+.action-btn:active {
+  transform: scale(0.98);
+}
+
+.action-icon {
+  font-size: 28px;
+}
+
+.action-coupons {
+  background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+  color: #E65100;
+}
+
+.action-demo {
+  background: linear-gradient(135deg, var(--primary-bg) 0%, #DCEDC8 100%);
+  color: var(--primary-dark);
+}
+
+/* Блок магазина */
+.stores-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.store-block {
+  background: var(--background);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.store-header {
+  padding: 16px;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.store-info {
+  flex: 1;
+}
+
+.store-name-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.store-logo {
+  font-size: 32px;
 }
 
 .store-name {
-  font-size: 1.5rem;
+  font-size: 20px;
   font-weight: 600;
-  margin-bottom: 1rem;
+  margin: 0;
 }
 
-/* Сетка критериев */
-.criteria-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
+.store-stats {
+  display: flex;
+  gap: 16px;
 }
 
-.criteria-item {
-  padding: 1rem;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+.stat {
+  font-size: 14px;
+  color: var(--text-secondary);
 }
 
-.criteria-header {
+.btn-compare {
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-size: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(255, 152, 0, 0.3);
+  transition: transform 0.2s;
+}
+
+.btn-compare:active {
+  transform: scale(0.95);
+}
+
+/* Корзина магазина */
+.store-cart {
+  padding: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.store-cart:active {
+  background: var(--surface);
+}
+
+.cart-summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.5rem;
-  font-weight: 600;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
 }
 
-.criteria-value {
-  font-size: 1.25rem;
-  margin: 0.5rem 0;
+.cart-label {
+  font-size: 14px;
+  color: var(--text-secondary);
 }
 
-/* Список продуктов */
-.product-list {
-  margin-bottom: 1rem;
+.cart-price {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary);
 }
 
-.product-list .list-group-item {
-  border-left: 3px solid transparent;
-  transition: all 0.2s ease;
+.cart-products-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.product-list .list-group-item:hover {
-  border-left-color: #667eea;
-  background: #f8f9fa;
-}
-
-.price-tag {
-  font-size: 1.1rem;
-  font-weight: 600;
-}
-
-.total-section {
-  border: 2px solid #e0e0e0;
-}
-
-.total-score {
-  border: 2px solid #667eea;
-}
-
-/* Баннер рекомендации */
-.recommendation-banner {
-  border: 3px solid #667eea;
-}
-
-/* Кнопки */
-.btn {
+.mini-product {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--surface);
   border-radius: 8px;
+  font-size: 14px;
+}
+
+.mini-price {
   font-weight: 600;
-  transition: all 0.2s ease;
+  color: var(--primary-dark);
 }
 
-.btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+.more-products {
+  text-align: center;
+  padding: 8px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-style: italic;
 }
 
-.btn-close {
-  padding: 0.75rem;
-  opacity: 0.7;
+/* ===== СРАВНЕНИЕ ПРОДУКТОВ ===== */
+.product-comparison,
+.demo-comparison {
+  padding: 16px;
 }
 
-.btn-close:hover {
-  opacity: 1;
+.comparison-header,
+.demo-header,
+.demo-comparison-header {
+  text-align: center;
+  margin-bottom: 20px;
 }
 
-/* Прогресс бар */
-.progress {
-  background-color: #e9ecef;
-  border-radius: 10px;
+.comparison-header h2,
+.demo-header h2,
+.demo-comparison-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.comparison-subtitle,
+.demo-subtitle,
+.demo-comparison-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.comparison-list,
+.detailed-comparison {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.comparison-item,
+.detail-product {
+  background: var(--background);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.product-name,
+.detail-product-name {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.detail-product-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.detail-icon {
+  font-size: 32px;
+}
+
+.detail-product-info {
+  flex: 1;
+}
+
+.detail-product-category {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.prices-grid,
+.detail-prices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.price-item,
+.detail-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: var(--surface);
+  border-radius: 8px;
+}
+
+.price-store,
+.detail-store {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.price-logo,
+.detail-store-logo {
+  font-size: 20px;
+}
+
+.price-name,
+.detail-store-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.price-value,
+.detail-price-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.price-value.best,
+.detail-price-value.best {
+  color: var(--success);
+}
+
+.best-badge,
+.min-badge {
+  display: inline-block;
+  margin-left: 8px;
+  color: var(--success);
+  font-weight: 700;
+}
+
+.lowest-price,
+.min-price {
+  background: var(--primary-bg);
+  border: 2px solid var(--primary);
+}
+
+/* ===== КУПОНЫ ===== */
+.coupons-screen {
+  padding: 16px;
+}
+
+.coupons-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.coupons-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.coupons-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.coupons-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.coupon-card {
+  background: var(--background);
+  border-radius: 12px;
   overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 2px solid var(--border);
 }
 
-.progress-bar {
-  border-radius: 10px;
-  transition: width 0.5s ease;
+.coupon-top {
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
 }
 
-/* Адаптивность */
-@media (max-width: 768px) {
-  .app-title {
-    font-size: 1.5rem;
+.coupon-icon {
+  font-size: 40px;
+  flex-shrink: 0;
+}
+
+.coupon-info {
+  flex: 1;
+}
+
+.coupon-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.coupon-description {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.coupon-discount {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.coupon-bottom {
+  display: flex;
+  gap: 12px;
+  padding: 0 16px 16px;
+}
+
+.coupon-code {
+  flex: 1;
+  padding: 12px;
+  background: var(--surface);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.code-text {
+  font-family: monospace;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--primary-dark);
+}
+
+.btn-copy {
+  padding: 12px 20px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-copy:active {
+  transform: scale(0.98);
+}
+
+.coupon-valid {
+  padding: 12px 16px;
+  background: var(--surface);
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* ===== ДЕМО-ЗАКАЗ ===== */
+.demo-order {
+  padding: 16px;
+}
+
+/* Сообщение с купоном */
+.coupon-message-banner {
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-shadow: 0 2px 8px rgba(255, 152, 0, 0.2);
+  position: relative;
+}
+
+.coupon-message-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.coupon-message-icon {
+  font-size: 32px;
+}
+
+.coupon-message-text {
+  flex: 1;
+}
+
+.coupon-message-text strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.coupon-message-sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.btn-close-coupon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: rgba(0, 0, 0, 0.1);
+  color: var(--text-secondary);
+  font-size: 18px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.demo-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.btn-select-all {
+  padding: 10px 16px;
+  border: 2px solid var(--primary);
+  background: transparent;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-select-all:active {
+  background: var(--primary-bg);
+}
+
+.selected-count {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.demo-products-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.demo-product-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--background);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 2px solid transparent;
+}
+
+.demo-product-item.selected {
+  border-color: var(--primary);
+  background: var(--primary-bg);
+}
+
+.product-checkbox {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.product-icon {
+  font-size: 32px;
+  flex-shrink: 0;
+}
+
+.product-details {
+  flex: 1;
+}
+
+.product-name {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.product-category {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.product-price-from {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.demo-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px;
+  background: white;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 50;
+}
+
+.btn-compare-selected {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(124, 179, 66, 0.3);
+}
+
+.btn-compare-selected:active {
+  transform: scale(0.98);
+}
+
+/* ===== ДЕМО-СРАВНЕНИЕ ===== */
+.totals-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.total-card {
+  background: var(--background);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.total-card.best-total {
+  border: 2px solid var(--success);
+  background: var(--primary-bg);
+}
+
+.total-store {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.total-logo {
+  font-size: 32px;
+}
+
+.total-name {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.total-price {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.total-price.best {
+  color: var(--success);
+}
+
+.best-label {
+  display: block;
+  font-size: 12px;
+  color: var(--success);
+  margin-top: 4px;
+}
+
+.detailed-comparison h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.recommendation-banner {
+  margin-top: 24px;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--primary-bg) 0%, #DCEDC8 100%);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 2px solid var(--primary);
+}
+
+.rec-icon {
+  font-size: 40px;
+}
+
+.rec-text {
+  flex: 1;
+}
+
+.rec-text strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.rec-text p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ===== ПРОФИЛЬ ===== */
+.profile-screen {
+  padding: 16px;
+  text-align: center;
+}
+
+.profile-screen h2 {
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.profile-screen p {
+  color: var(--text-secondary);
+}
+
+/* ===== АДАПТИВНОСТЬ ДЛЯ МАЛЕНЬКИХ ЭКРАНОВ ===== */
+@media (max-width: 360px) {
+  .header-title {
+    font-size: 16px;
   }
 
-  .best-recommendation {
-    display: none;
+  .store-name {
+    font-size: 18px;
   }
 
-  .criteria-grid {
-    grid-template-columns: 1fr;
+  .cart-price {
+    font-size: 20px;
   }
 
-  .popup-body {
-    padding: 1rem;
-  }
-
-  .recommendation-banner .d-flex {
-    flex-direction: column;
-    gap: 1rem;
+  .coupon-title {
+    font-size: 14px;
   }
 }
 
-/* Скроллбар */
-.popup-content::-webkit-scrollbar {
-  width: 8px;
+/* ===== АДАПТИВНОСТЬ ДЛЯ ПЛАНШЕТОВ ===== */
+@media (min-width: 768px) {
+  .app-main {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .stores-list {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .quick-actions {
+    max-width: 500px;
+    margin: 0 auto 20px;
+  }
 }
 
-.popup-content::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 20px;
+/* ===== АНИМАЦИИ ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.popup-content::-webkit-scrollbar-thumb {
-  background: #888;
-  border-radius: 10px;
-}
-
-.popup-content::-webkit-scrollbar-thumb:hover {
-  background: #555;
+.home-screen,
+.product-comparison,
+.coupons-screen,
+.demo-order,
+.demo-comparison {
+  animation: fadeIn 0.3s ease;
 }

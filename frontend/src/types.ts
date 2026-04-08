@@ -32,3 +32,33 @@ export interface AnalysisCriteria {
   };
   totalScore: number;
 }
+
+export interface Coupon {
+  id: string;
+  title: string;
+  description: string;
+  discount: string; // например "15%", "100₽"
+  validUntil: string;
+  storeId?: string; // привязка к магазину (опционально)
+  code: string; // промокод
+  icon: string; // эмодзи для купона
+}
+
+export interface DemoProduct {
+  id: string;
+  name: string;
+  category: string;
+  icon: string; // эмодзи
+  prices: {
+    [storeId: string]: number; // цена в каждом магазине
+  };
+}
+
+export type ScreenType = 
+  | 'home' 
+  | 'cart' 
+  | 'comparison' 
+  | 'coupons' 
+  | 'demo-order'
+  | 'demo-comparison'
+  | 'profile';

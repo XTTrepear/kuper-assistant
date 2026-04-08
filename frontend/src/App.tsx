@@ -1,132 +1,141 @@
 import React, { useState } from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css';
-import { mockStores } from './data/mockData';
-import { analyzeStores, getBestStore } from './utils/analysis';
-import StoreCard from './components/StoreCard';
-import AnalysisPopup from './components/AnalysisPopup';
-import CartPopup from './components/CartPopup';
-import { Store } from './types';
+import { mockStores, mockCoupons, demoProducts } from './data/mockData';
+import { Store, ScreenType } from './types';
+import Header from './components/Header';
+import HomeScreen from './components/HomeScreen';
+import ProductComparison from './components/ProductComparison';
+import CouponsScreen from './components/CouponsScreen';
+import DemoOrder from './components/DemoOrder';
+import DemoComparison from './components/DemoComparison';
 
 const App: React.FC = () => {
-  const [stores] = useState<Store[]>(mockStores);
+  const [currentScreen, setCurrentScreen] = useState<ScreenType>('home');
   const [selectedStore, setSelectedStore] = useState<Store | null>(null);
-  const [showAnalysis, setShowAnalysis] = useState(false);
-  const [showCart, setShowCart] = useState(false);
+  const [selectedDemoIds, setSelectedDemoIds] = useState<string[]>([]);
+  const [screenHistory, setScreenHistory] = useState<ScreenType[]>([]);
 
-  const analysis = analyzeStores(stores);
-  const bestStore = getBestStore(analysis, stores);
-
-  const handleStoreClick = (store: Store) => {
-    setSelectedStore(store);
-    setShowCart(true);
+  const navigateTo = (screen: ScreenType) => {
+    setScreenHistory([...screenHistory, currentScreen]);
+    setCurrentScreen(screen);
   };
 
-  const handleAnalyzeClick = (store: Store) => {
-    setSelectedStore(store);
-    setShowAnalysis(true);
+  const goBack = () => {
+    if (screenHistory.length > 0) {
+      const prevScreen = screenHistory[screenHistory.length - 1];
+      setScreenHistory(screenHistory.slice(0, -1));
+      setCurrentScreen(prevScreen);
+    } else {
+      setCurrentScreen('home');
+    }
   };
+
+  const handleCartClick = (store: Store) => {
+    setSelectedStore(store);
+    navigateTo('cart');
+  };
+
+  const handleComparisonClick = (store: Store) => {
+    setSelectedStore(store);
+    navigateTo('comparison');
+  };
+
+  const handleDemoComparison = (selectedIds: string[]) => {
+    setSelectedDemoIds(selectedIds);
+    navigateTo('demo-comparison');
+  };
+
+  const renderScreen = () => {
+    switch (currentScreen) {
+      case 'home':
+        return (
+          <HomeScreen
+            stores={mockStores}
+            onCartClick={handleCartClick}
+            onComparisonClick={handleComparisonClick}
+            onCouponsClick={() => navigateTo('coupons')}
+            onDemoOrderClick={() => navigateTo('demo-order')}
+          />
+        );
+
+      case 'cart':
+        return selectedStore ? (
+          <ProductComparison
+            stores={mockStores}
+            store={selectedStore}
+            onBack={goBack}
+          />
+        ) : null;
+
+      case 'comparison':
+        return selectedStore ? (
+          <ProductComparison
+            stores={mockStores}
+            store={selectedStore}
+            onBack={goBack}
+          />
+        ) : null;
+
+      case 'coupons':
+        return <CouponsScreen coupons={mockCoupons} />;
+
+      case 'demo-order':
+        return (
+          <DemoOrder
+            demoProducts={demoProducts}
+            stores={mockStores}
+            onShowComparison={handleDemoComparison}
+          />
+        );
+
+      case 'demo-comparison':
+        return (
+          <DemoComparison
+            selectedIds={selectedDemoIds}
+            demoProducts={demoProducts}
+            stores={mockStores}
+          />
+        );
+
+      case 'profile':
+        return (
+          <div className="profile-screen">
+            <h2>👤 Профиль пользователя</h2>
+            <p>Раздел в разработке...</p>
+          </div>
+        );
+
+      default:
+        return null;
+    }
+  };
+
+  const getHeaderTitle = () => {
+    switch (currentScreen) {
+      case 'home': return 'Купер Ассистент';
+      case 'cart': return selectedStore?.name || 'Корзина';
+      case 'comparison': return 'Сравнение цен';
+      case 'coupons': return 'Купоны';
+      case 'demo-order': return 'Демо-заказ';
+      case 'demo-comparison': return 'Сравнение';
+      case 'profile': return 'Профиль';
+      default: return '';
+    }
+  };
+
+  const showBackButton = currentScreen !== 'home';
 
   return (
     <div className="App">
-      <header className="app-header">
-        <div className="container">
-          <div className="d-flex align-items-center justify-content-between">
-            <div>
-              <h1 className="app-title mb-0">🛍️ Купер Ассистент</h1>
-              <p className="app-subtitle mb-0">Сравниваем корзины из разных магазинов</p>
-            </div>
-            {bestStore && (
-              <div className="best-recommendation">
-                <small>Рекомендация:</small>
-                <strong>{bestStore.logo} {bestStore.name}</strong>
-              </div>
-            )}
-          </div>
-        </div>
-      </header>
-
-      <main className="container py-4">
-        <div className="row mb-4">
-          <div className="col-12">
-            <h2 className="section-title">Ваши корзины</h2>
-            <p className="text-muted">Нажмите на карточку, чтобы посмотреть содержимое корзины</p>
-          </div>
-        </div>
-
-        <div className="row g-4">
-          {stores.map(store => {
-            const totalPrice = store.products.reduce(
-              (sum, p) => sum + p.price * p.quantity, 
-              0
-            );
-            
-            return (
-              <div key={store.id} className="col-md-4">
-                <StoreCard 
-                  store={store}
-                  totalPrice={totalPrice}
-                  onClick={() => handleStoreClick(store)}
-                />
-                <button
-                  className="btn btn-sm btn-link w-100 mt-2"
-                  style={{ color: store.color }}
-                  onClick={() => handleAnalyzeClick(store)}
-                >
-                  Подробнее о корзине
-                </button>
-              </div>
-            );
-          })}
-        </div>
-
-        {bestStore && (
-          <div className="row mt-5">
-            <div className="col-12">
-              <div className="recommendation-banner p-4 bg-light rounded">
-                <div className="d-flex align-items-center justify-content-between">
-                  <div>
-                    <h3 className="mb-2">💡 Наша рекомендация</h3>
-                    <p className="mb-0">
-                      На основе анализа по цене, расстоянию и рейтингу, 
-                      <strong className="ms-2" style={{ color: bestStore.color }}>
-                        {bestStore.logo} {bestStore.name}
-                      </strong>
-                      {' '}предлагает лучшие условия покупки
-                    </p>
-                  </div>
-                  <button 
-                    className="btn btn-primary btn-lg"
-                    onClick={() => setShowAnalysis(true)}
-                    style={{ backgroundColor: bestStore.color, border: 'none' }}
-                  >
-                    📊 Полный анализ
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
+      <Header
+        title={getHeaderTitle()}
+        onBack={showBackButton ? goBack : undefined}
+        onProfile={() => navigateTo('profile')}
+      />
+      <main className="app-main">
+        {renderScreen()}
       </main>
-
-      {/* Попапы */}
-      {showCart && selectedStore && (
-        <CartPopup 
-          store={selectedStore}
-          onClose={() => {
-            setShowCart(false);
-            setSelectedStore(null);
-          }}
-        />
-      )}
-
-      {showAnalysis && (
-        <AnalysisPopup 
-          stores={stores}
-          analysis={analysis}
-          onClose={() => setShowAnalysis(false)}
-        />
-      )}
     </div>
   );
 };
