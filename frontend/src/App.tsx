@@ -9,12 +9,14 @@ import ProductComparison from './components/ProductComparison';
 import CouponsScreen from './components/CouponsScreen';
 import DemoOrder from './components/DemoOrder';
 import DemoComparison from './components/DemoComparison';
+import BottomNav from './components/BottomNav';
 
 const App: React.FC = () => {
   const [currentScreen, setCurrentScreen] = useState<ScreenType>('home');
   const [selectedStore, setSelectedStore] = useState<Store | null>(null);
   const [selectedDemoIds, setSelectedDemoIds] = useState<string[]>([]);
   const [screenHistory, setScreenHistory] = useState<ScreenType[]>([]);
+  const [activeNavTab, setActiveNavTab] = useState<'home' | 'order' | 'coupons'>('home');
 
   const navigateTo = (screen: ScreenType) => {
     setScreenHistory([...screenHistory, currentScreen]);
@@ -31,13 +33,30 @@ const App: React.FC = () => {
     }
   };
 
+  const handleNavClick = (tab: 'home' | 'order' | 'coupons') => {
+    setActiveNavTab(tab);
+    switch (tab) {
+      case 'home':
+        setCurrentScreen('home');
+        break;
+      case 'order':
+        setCurrentScreen('demo-order');
+        break;
+      case 'coupons':
+        setCurrentScreen('coupons');
+        break;
+    }
+  };
+
   const handleCartClick = (store: Store) => {
     setSelectedStore(store);
+    setActiveNavTab('home'); // Остаёмся на главной
     navigateTo('cart');
   };
 
   const handleComparisonClick = (store: Store) => {
     setSelectedStore(store);
+    setActiveNavTab('home'); // Остаёмся на главной
     navigateTo('comparison');
   };
 
@@ -54,8 +73,6 @@ const App: React.FC = () => {
             stores={mockStores}
             onCartClick={handleCartClick}
             onComparisonClick={handleComparisonClick}
-            onCouponsClick={() => navigateTo('coupons')}
-            onDemoOrderClick={() => navigateTo('demo-order')}
           />
         );
 
@@ -78,7 +95,7 @@ const App: React.FC = () => {
         ) : null;
 
       case 'coupons':
-        return <CouponsScreen coupons={mockCoupons} />;
+        return <CouponsScreen coupons={mockCoupons} stores={mockStores} />;
 
       case 'demo-order':
         return (
@@ -117,7 +134,7 @@ const App: React.FC = () => {
       case 'cart': return selectedStore?.name || 'Корзина';
       case 'comparison': return 'Сравнение цен';
       case 'coupons': return 'Купоны';
-      case 'demo-order': return 'Демо-заказ';
+      case 'demo-order': return 'Сделать заказ';
       case 'demo-comparison': return 'Сравнение';
       case 'profile': return 'Профиль';
       default: return '';
@@ -125,6 +142,9 @@ const App: React.FC = () => {
   };
 
   const showBackButton = currentScreen !== 'home';
+
+  // Определяем, когда показывать нижнюю навигацию
+  const showBottomNav = ['home', 'demo-order', 'coupons'].includes(currentScreen);
 
   return (
     <div className="App">
@@ -136,6 +156,9 @@ const App: React.FC = () => {
       <main className="app-main">
         {renderScreen()}
       </main>
+      {showBottomNav && (
+        <BottomNav activeTab={activeNavTab} onNavigate={handleNavClick} />
+      )}
     </div>
   );
 };

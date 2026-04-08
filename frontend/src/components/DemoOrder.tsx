@@ -57,7 +57,7 @@ const DemoOrder: React.FC<DemoOrderProps> = ({ demoProducts, stores, onShowCompa
       )}
 
       <div className="demo-header">
-        <h2>🛒 Демо-заказ</h2>
+        <h2>🛒 Сделать заказ</h2>
         <p className="demo-subtitle">Выберите продукты для сравнения цен</p>
       </div>
 

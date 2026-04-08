@@ -57,52 +57,130 @@ export const mockStores: Store[] = [
   }
 ];
 
-// Купоны
+// Купоны по магазинам
 export const mockCoupons: Coupon[] = [
+  // ЛЕНТА
   {
     id: 'c1',
-    title: 'Скидка 15% на молочные продукты',
-    description: 'Действует на молоко, сыр, творог и другую молочку',
-    discount: '15%',
+    storeId: 'lenta',
+    title: 'Скидка 20% на молочные продукты',
+    description: 'Действует на молоко, сыр, творог и йогурты',
+    discount: '20%',
     validUntil: '30.04.2026',
-    code: 'MILK15',
+    code: 'LENTA20MILK',
     icon: '🥛'
   },
   {
     id: 'c2',
-    title: '100₽ на первый заказ',
-    description: 'Для новых пользователей при заказе от 500₽',
-    discount: '100₽',
+    storeId: 'lenta',
+    title: '150₽ на корзину от 1000₽',
+    description: 'Промокод на первый заказ в Ленте',
+    discount: '150₽',
     validUntil: '15.05.2026',
-    code: 'NEW100',
+    code: 'LENTA150',
     icon: '🎁'
   },
   {
     id: 'c3',
-    title: 'Бесплатная доставка',
-    description: 'При заказе от 1000₽',
-    discount: '0₽',
-    validUntil: '01.06.2026',
-    code: 'FREEDEL',
-    icon: '🚚'
+    storeId: 'lenta',
+    title: 'Скидка 15% на мясо',
+    description: 'Курица, говядина, свинина — всё со скидкой',
+    discount: '15%',
+    validUntil: '25.04.2026',
+    code: 'LENTA15MEAT',
+    icon: '🍗'
   },
+  // МАГНИТ
   {
     id: 'c4',
-    title: '20% на фрукты и овощи',
-    description: 'Свежие фрукты и овощи со скидкой',
-    discount: '20%',
-    validUntil: '20.04.2026',
-    code: 'FRESH20',
-    icon: '🍎'
+    storeId: 'magnit',
+    title: '100₽ на заказ от 700₽',
+    description: 'Скидка для постоянных покупателей',
+    discount: '100₽',
+    validUntil: '01.05.2026',
+    code: 'MAGNIT100',
+    icon: '💰'
   },
   {
     id: 'c5',
-    title: '50₽ на хлебобулочные',
-    description: 'Скидка на хлеб, булки и выпечку',
-    discount: '50₽',
+    storeId: 'magnit',
+    title: 'Скидка 25% на фрукты',
+    description: 'Свежие фрукты и ягоды по выгодной цене',
+    discount: '25%',
+    validUntil: '20.04.2026',
+    code: 'MAGNIT25FRUIT',
+    icon: '🍎'
+  },
+  {
+    id: 'c6',
+    storeId: 'magnit',
+    title: 'Бесплатная доставка от 800₽',
+    description: 'Доставим бесплатно при заказе от 800₽',
+    discount: '0₽',
     validUntil: '10.05.2026',
-    code: 'BREAD50',
+    code: 'MAGNITFREE',
+    icon: '🚚'
+  },
+  {
+    id: 'c7',
+    storeId: 'magnit',
+    title: '30% на шоколад и сладости',
+    description: 'Milka, Alpen Gold, Бабаевский и другие',
+    discount: '30%',
+    validUntil: '30.04.2026',
+    code: 'MAGNIT30SWEET',
+    icon: '🍫'
+  },
+  // ПЯТЁРОЧКА
+  {
+    id: 'c8',
+    storeId: 'pyaterochka',
+    title: '50₽ на хлебобулочные',
+    description: 'Скидка на свежий хлеб и выпечку',
+    discount: '50₽',
+    validUntil: '15.04.2026',
+    code: 'PYATER50BREAD',
     icon: '🍞'
+  },
+  {
+    id: 'c9',
+    storeId: 'pyaterochka',
+    title: 'Скидка 10% на всё',
+    description: 'Универсальный промокод на всю корзину',
+    discount: '10%',
+    validUntil: '01.06.2026',
+    code: 'PYATER10ALL',
+    icon: '🎟️'
+  },
+  {
+    id: 'c10',
+    storeId: 'pyaterochka',
+    title: '200₽ на заказ от 1500₽',
+    description: 'Для крупных покупок — существенная скидка',
+    discount: '200₽',
+    validUntil: '20.05.2026',
+    code: 'PYATER200',
+    icon: '💎'
+  },
+  {
+    id: 'c11',
+    storeId: 'pyaterochka',
+    title: 'Скидка 15% на напитки',
+    description: 'Чай, кофе, соки и вода',
+    discount: '15%',
+    validUntil: '10.04.2026',
+    code: 'PYATER15DRINK',
+    icon: '🍵'
+  },
+  {
+    id: 'c12',
+    storeId: 'lenta',
+    title: 'Кэшбэк 10% на крупы',
+    description: 'Рис, гречка, макароны — кэшбэк на баланс',
+    discount: '10%',
+    validUntil: '28.04.2026',
+    code: 'LENTA10CEREAL',
+    icon: '🍚'
   }
 ];
 

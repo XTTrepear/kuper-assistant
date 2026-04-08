@@ -5,16 +5,12 @@ interface HomeScreenProps {
   stores: Store[];
   onCartClick: (store: Store) => void;
   onComparisonClick: (store: Store) => void;
-  onCouponsClick: () => void;
-  onDemoOrderClick: () => void;
 }
 
 const HomeScreen: React.FC<HomeScreenProps> = ({
   stores,
   onCartClick,
-  onComparisonClick,
-  onCouponsClick,
-  onDemoOrderClick
+  onComparisonClick
 }) => {
   const getTotalPrice = (store: Store) => {
     return store.products.reduce(
@@ -25,18 +21,6 @@ const HomeScreen: React.FC<HomeScreenProps> = ({
 
   return (
     <div className="home-screen">
-      {/* Кнопки навигации */}
-      <div className="quick-actions">
-        <button className="action-btn action-coupons" onClick={onCouponsClick}>
-          <span className="action-icon">🎟️</span>
-          <span className="action-label">Купоны</span>
-        </button>
-        <button className="action-btn action-demo" onClick={onDemoOrderClick}>
-          <span className="action-icon">🛒</span>
-          <span className="action-label">Демо-заказ</span>
-        </button>
-      </div>
-
       {/* Список корзин магазинов */}
       <div className="stores-list">
         {stores.map(store => {
